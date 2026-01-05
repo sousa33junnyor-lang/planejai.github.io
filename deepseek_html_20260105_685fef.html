@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanejAI - Apoio ao Planejamento Docente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #4a7bc1;
+            --secondary: #6a8e2f;
+            --secondary-light: #8cb452;
+            --light: #f8f9fa;
+            --gray-light: #e9ecef;
+            --gray: #6c757d;
+            --dark: #343a40;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            font-size: 16px;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-subtext {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0 2rem;
+            background: linear-gradient(135deg, #f5f9ff 0%, #f0f4fa 100%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.1rem;
+            color: #000000; /* TODA A FRASE EM PRETO */
+            font-weight: 700; /* TODA A FRASE EM NEGRITO */
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+        
+        .municipality-text {
+            display: block;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 1.5rem auto;
+            max-width: 700px;
+            line-height: 1.4;
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(44, 90, 160, 0.08);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .hero-cta {
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(106, 142, 47, 0.2);
+        }
+        
+        /* Video Section - AGORA NO TOPO */
+        .video-section {
+            padding: 1.5rem 0 3.5rem;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f1ff 100%);
+        }
+        
+        .video-section .container {
+            max-width: 900px;
+        }
+        
+        .video-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            margin: 0 auto;
+            background-color: #000;
+            border: 5px solid white;
+        }
+        
+        /* VÍDEO CORRETAMENTE INCORPORADO NA MESMA PÁGINA */
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            font-style: italic;
+            padding: 0.8rem;
+            background-color: rgba(44, 90, 160, 0.08);
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+        }
+        
+        /* NOVO: Seção pós-vídeo com botão de acesso */
+        .post-video-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px dashed rgba(44, 90, 160, 0.2);
+        }
+        
+        .post-video-cta h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .post-video-cta p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .access-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+            color: white;
+            padding: 1.2rem 2.8rem;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            border: none;
+            cursor: pointer;
+            margin: 1rem 0;
+        }
+        
+        .access-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-icon {
+            font-size: 1.5rem;
+        }
+        
+        .access-note {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 3.5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-box {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .content-box h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-box h3 i {
+            color: var(--secondary);
+        }
+        
+        .highlight {
+            background-color: rgba(44, 90, 160, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .municipality-reference {
+            background-color: rgba(106, 142, 47, 0.08);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            font-weight: 600;
+        }
+        
+        /* Steps */
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .step h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        /* Trust Section */
+        .trust-box {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .trust-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Logo placeholder styling */
+        .logo-placeholder {
+            width: 180px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            padding: 5px;
+        }
+        
+        .logo-placeholder .logo-main {
+            font-size: 1.4rem;
+            line-height: 1.2;
+        }
+        
+        .logo-placeholder .logo-sub {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 2.5rem 0 1.5rem;
+            }
+            
+            .municipality-text {
+                font-size: 0.95rem;
+                padding: 0.8rem 1rem;
+                margin: 1.2rem auto;
+            }
+            
+            .video-section {
+                padding: 1rem 0 2.5rem;
+            }
+            
+            .video-title {
+                font-size: 1.4rem;
+            }
+            
+            .post-video-cta h3 {
+                font-size: 1.3rem;
+            }
+            
+            .access-button {
+                padding: 1rem 2.2rem;
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .content-box {
+                padding: 1.8rem;
+            }
+            
+            .step {
+                max-width: 100%;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .logo-placeholder {
+                width: 160px;
+                height: 45px;
+            }
+            
+            .video-container {
+                margin: 0 auto;
+                border-width: 3px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .municipality-text {
+                font-size: 0.9rem;
+                padding: 0.7rem 0.9rem;
+            }
+            
+            .video-title {
+                font-size: 1.3rem;
+            }
+            
+            .post-video-cta h3 {
+                font-size: 1.2rem;
+            }
+            
+            .access-button {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .cta-button, .whatsapp-button {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <!-- Logo Placeholder - Substitua pelo arquivo de imagem real -->
+                <div class="logo-placeholder">
+                    <div class="logo-main">PlanejAI</div>
+                    <div class="logo-sub">Sistema de Apoio ao Planejamento Docente alinhado à BNCC</div>
+                </div>
+                <!--
+                PARA USAR SUA LOGO REAL:
+                1. Salve sua logo como 'logo-planejai.png' na mesma pasta deste arquivo HTML
+                2. Substitua a div acima por:
+                <img src="logo-planejai.png" alt="PlanejAI" class="logo-img">
+                -->
+                <div class="logo-text-container">
+                    <div class="logo-text">PlanejAI</div>
+                    <div class="logo-subtext">Sistema de Apoio ao Planejamento Docente alinhado à BNCC</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Planejamento docente organizado, validado e pronto para o SIG, e o EXCELENTE, em poucos minutos.</h1>
+                
+                <p class="municipality-text">
+                    Alinhado aos padrões da SEMECT de Apicum-Açu e SEMED de Bacuri - Maranhão
+                </p>
+                
+                <p class="hero-subtitle">Uma ferramenta de apoio que respeita sua expertise pedagógica e otimiza o tempo dedicado à burocracia do planejamento.</p>
+                <div class="hero-cta">
+                    <a href="#video-section" class="cta-button">
+                        <i class="fas fa-play-circle"></i> Ver Demonstração
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section - VÍDEO NA MESMA PÁGINA -->
+    <section id="video-section" class="video-section">
+        <div class="container">
+            <h2 class="video-title">Veja como funciona na prática</h2>
+            <p class="video-subtitle">Assista esta demonstração rápida para entender como o PlanejAI simplifica seu planejamento</p>
+            
+            <div class="video-container">
+                <!-- VÍDEO CORRETAMENTE INCORPORADO - ASSISTA NA MESMA PÁGINA -->
+                <iframe 
+                    src="https://www.youtube.com/embed/X2eys1MSaRM?si=1-0OKtlBPcWDvHZi&rel=0&modestbranding=1&showinfo=0&controls=1&fs=1" 
+                    title="Demonstração PlanejAI - Veja como funciona"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" 
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+            
+            <div class="video-note">
+                🔸 <strong>Vídeo incorporado</strong> - Assista diretamente nesta página sem precisar sair.
+            </div>
+            
+            <!-- NOVA SEÇÃO: Botão de Acesso Gratuito após o vídeo -->
+            <div class="post-video-cta">
+                <h3>Gostou do que viu?</h3>
+                <p>Entre em contato pelo WhatsApp para garantir seu acesso gratuito ao PlanejAI e comece a otimizar seu planejamento hoje mesmo!</p>
+                
+                <a href="https://wa.me/5598981231076?text=Olá! Acabei de assistir a demonstração do PlanejAI e gostaria de garantir meu acesso gratuito." 
+                   class="access-button" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i>
+                    <span>ACESSO GRATUITO VIA WHATSAPP</span>
+                </a>
+                
+                <p class="access-note">
+                    <i class="fas fa-clock"></i> Vagas limitadas • Respondemos em até 24h
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Point Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">O desafio do planejamento pedagógico</h2>
+            <div class="content-box">
+                <h3><i class="fas fa-exclamation-circle"></i> Uma tarefa que exige tempo e atenção</h3>
+                <p>Todo professor da educação básica conhece a complexidade do planejamento: além do conteúdo pedagógico, é preciso:</p>
+                <div class="highlight">
+                    <ul style="list-style-position: inside;">
+                        <li>Adequar cada plano à BNCC e às diretrizes municipais</li>
+                        <li>Seguir modelos oficiais específicos da SEMECT Apicum-Açu e SEMED Bacuri</li>
+                        <li>Respeitar prazos apertados para entrega no SIG</li>
+                        <li>Garantir a qualidade pedagógica mesmo com tempo limitado</li>
+                    </ul>
+                </div>
+                
+                <div class="municipality-reference">
+                    ✨ Planejamento específico para as redes municipais de Apicum-Açu e Bacuri - Maranhão
+                </div>
+                
+                <p>Essa combinação gera pressão e desgaste, desviando energia que poderia ser dedicada ao que realmente importa: o processo de ensino-aprendizagem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is PlanejAI -->
+    <section class="section" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">O que é o PlanejAI</h2>
+            <div class="content-box">
+                <h3><i class="fas fa-hands-helping"></i> Um apoio real para o professor</h3>
+                <p>O <strong>PlanejAI</strong> é uma ferramenta desenvolvida especificamente para professores da educação básica. Ele não substitui sua expertise, mas otimiza o trabalho burocrático do planejamento.</p>
+                
+                <div class="highlight">
+                    <p><strong>Como funciona:</strong> Você insere as informações essenciais (conteúdo, objetivos, turma) e o sistema organiza e estrutura o plano completo, respeitando automaticamente:</p>
+                    <ul style="list-style-position: inside; margin-top: 10px;">
+                        <li>As competências e habilidades da BNCC</li>
+                        <li>Os modelos oficiais da SEMECT Apicum-Açu e SEMED Bacuri</li>
+                        <li>A estrutura pedagógica necessária</li>
+                    </ul>
+                </div>
+                
+                <div class="municipality-reference">
+                    ✅ Especialmente desenvolvido para atender às exigências das secretarias municipais de educação do Maranhão
+                </div>
+                
+                <p>O resultado é um planejamento pedagógico coerente, validado e pronto para revisão, que você pode ajustar e personalizar conforme sua abordagem em sala de aula.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Como funciona</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--gray);">Um processo simples em 4 passos, desenvolvido para integrar-se à sua rotina de planejamento.</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Informações básicas</h4>
+                    <p>Você informa escola, série, turma, período e o conteúdo que pretende trabalhar.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Estruturação automática</h4>
+                    <p>O sistema organiza e estrutura o planejamento completo com base nas informações fornecidas.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Revisão e ajustes</h4>
+                    <p>Você revisa todo o plano, faz ajustes, personaliza e adiciona seu toque pedagógico.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>PDF pronto para uso</h4>
+                    <p>Geração do plano em PDF, formatado e pronto para envio ao SIG ou à coordenação.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <div class="municipality-reference" style="display: inline-block; padding: 1rem 2rem;">
+                    📋 Formatos específicos para SEMECT Apicum-Açu e SEMED Bacuri
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section" style="background-color: #f8fafc;">
+        <div class="container">
+            <div class="trust-box">
+                <i class="fas fa-user-check trust-icon"></i>
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Autonomia pedagógica preservada</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">O PlanejAI foi criado por quem conhece a realidade da sala de aula. Sabemos que cada turma é única e cada professor tem sua abordagem.</p>
+                
+                <div class="highlight" style="background-color: rgba(106, 142, 47, 0.08); border-left-color: var(--secondary);">
+                    <p><strong>Você mantém total controle:</strong> edite, revise e personalize cada parte do plano antes de finalizar. O PlanejAI é um apoio, não uma substituição.</p>
+                </div>
+                
+                <div class="municipality-reference" style="margin-top: 1.5rem;">
+                    🎯 Focado nas necessidades dos professores das redes municipais do Maranhão
+                </div>
+                
+                <p style="margin-top: 1.5rem;">A ferramenta está aqui para otimizar o tempo com burocracia, para que você possa focar no que faz de melhor: ensinar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section (agora secundário) -->
+    <section id="cta" class="section" style="padding: 3rem 0;">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto; padding: 3rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: var(--border-radius); color: white;">
+                <h2 style="color: white; margin-bottom: 1rem;">Ainda tem dúvidas?</h2>
+                <p style="margin-bottom: 2rem; opacity: 0.95;">Fale conosco no WhatsApp e tire todas suas dúvidas sobre como o PlanejAI atende às especificações da SEMECT Apicum-Açu e SEMED Bacuri.</p>
+                <a href="https://wa.me/5598981231076?text=Olá! Gostaria de saber mais sobre como o PlanejAI atende às especificações da SEMECT Apicum-Açu/SEMED Bacuri." class="whatsapp-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                </a>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">Respondemos em até 24 horas durante dias úteis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">PlanejAI</div>
+                <p class="footer-text">Ferramenta de apoio ao planejamento docente desenvolvida com respeito à expertise pedagógica do professor e às exigências das redes municipais de educação, incluindo SEMECT Apicum-Açu e SEMED Bacuri - Maranhão.</p>
+                
+                <div class="copyright">
+                    <p>© 2023 PlanejAI. Desenvolvido para professores da educação básica.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Especializado nas redes municipais do Maranhão - Apicum-Açu e Bacuri.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // WhatsApp number configuration
+        const whatsappNumber = "5598981231076";
+        
+        // Mensagens diferentes para cada botão
+        const videoMessage = "Olá! Acabei de assistir a demonstração do PlanejAI e gostaria de garantir meu acesso gratuito.";
+        const infoMessage = "Olá! Gostaria de saber mais sobre como o PlanejAI atende às especificações da SEMECT Apicum-Açu/SEMED Bacuri.";
+        
+        // Atualiza o botão de acesso gratuito
+        const accessButton = document.querySelector('.access-button');
+        if (accessButton) {
+            accessButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(videoMessage)}`;
+        }
+        
+        // Atualiza o botão secundário
+        const whatsappButtons = document.querySelectorAll('.whatsapp-button');
+        whatsappButtons.forEach(button => {
+            button.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(infoMessage)}`;
+        });
+        
+        // Sistema para melhorar a experiência do vídeo
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoIframe = document.querySelector('.video-container iframe');
+            
+            if (videoIframe) {
+                // Quando o usuário clica no botão "Ver Demonstração"
+                document.querySelector('a[href="#video-section"]').addEventListener('click', function() {
+                    // Rola suavemente para o vídeo
+                    setTimeout(() => {
+                        // Foca no vídeo
+                        videoIframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                });
+            }
+            
+            console.log('Página configurada - seção dos badges removida, apenas texto explicativo mantido');
+        });
+    </script>
+</body>
+</html>
